@@ -20,22 +20,33 @@ p,ul,dl,dd{margin:0;padding:0}a{color:inherit}button{font:inherit;color:inherit;
 .btn:hover{background:var(--o)}
 :focus-visible{outline:3px solid #2457d6;outline-offset:2px}
 .note{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
-header{position:sticky;top:0;z-index:5;background:var(--p)}
+header{position:sticky;top:0;z-index:5;background:var(--now,var(--p))}.night header{color:#fff}
 header .in{display:flex;align-items:center;gap:28px;min-height:70px}
 .logo{margin-right:auto;font-weight:800;font-size:23px;letter-spacing:-.03em;text-decoration:none}
 nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:500;padding:12px 0}nav a:hover{text-decoration:underline}
-.lang{display:flex;background:#f79ab3;border-radius:99px;padding:3px}
+.lang{display:flex;background:color-mix(in srgb,currentColor 15%,transparent);border-radius:99px;padding:3px}
 .lang button{border:0;background:none;font-size:15px;font-weight:700;min-width:48px;min-height:44px;border-radius:99px}
-.lang [aria-pressed=true]{background:#fff}
-.hero{background:var(--p);overflow:hidden}
-.hero .in{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:min(680px,82vh)}
-.txt{padding-block:48px;position:relative;z-index:1}
-.open{font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:20px}.open::before{content:"";width:11px;height:11px;border-radius:9px;background:#118a45}.open.shut::before{background:var(--o)}
-.lead{font-size:clamp(20px,2.1vw,24px);max-width:26ch;margin:24px 0 32px}
-.cupbox{position:relative;width:clamp(420px,58vw,800px);aspect-ratio:1/.94;margin:-30px 0 -30px -4vw}
-.cup{width:94%;display:block}#cup3d{position:absolute;inset:-12.5% -14%;width:128%;height:125%;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}#cup3d:active{cursor:grabbing}
-.live #cup3d{opacity:1}.live .cup{visibility:hidden}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}}.txt>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}.txt h1{animation-delay:.08s}.txt .lead{animation-delay:.16s}.txt .btn{animation-delay:.24s}
+.lang [aria-pressed=true]{background:#fff;color:var(--ink)}
+.story{position:relative;background:var(--now,var(--p));touch-action:pan-y}
+.track{position:absolute;inset:0;z-index:1;pointer-events:none}
+.stage{--h:calc(100vh - 70px);position:sticky;top:70px;height:var(--h);overflow:hidden}@supports(height:1lvh){.stage{--h:calc(100lvh - 70px)}}
+#cup3d{width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}.live #cup3d{opacity:1}
+.scene{height:100vh;height:100svh;min-height:560px;margin-bottom:45vh;position:relative}.scene:last-child{margin-bottom:0}
+.first{height:calc(100vh - 106px);height:calc(100svh - 106px);margin-bottom:calc(45vh + 106px)}
+.scene .in{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:96px 40px}
+.big{font-size:clamp(54px,9.4vw,150px);line-height:.88;letter-spacing:-.045em;max-width:5.6em}
+.meta{font-size:clamp(20px,2.2vw,30px);font-weight:500;margin:20px 0 26px}.meta b{font-size:2em;font-weight:800;letter-spacing:-.03em}
+.first .in{justify-content:flex-start;align-items:stretch;padding:clamp(4px,1.5vh,20px) max(20px,4vw) 28px}
+.first h1{text-align:center;font-size:min(25vw,40vh,330px);line-height:.84;letter-spacing:-.055em;white-space:nowrap}
+.first h1 span{display:block}.first h1 span+span{font-size:.27em;letter-spacing:-.03em;margin-top:.24em;line-height:1}
+.foot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start}
+.right .in{align-items:flex-end;text-align:right}.last{color:#fff}.last .in{justify-content:flex-start;align-items:center;text-align:center;padding-top:clamp(96px,15vh,170px)}.last .big{max-width:8em;margin-bottom:28px}.last .btn{background:#fff;color:var(--ink)}.last .btn:hover{background:var(--p)}
+.scene .btn{min-height:56px}
+.open{font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:12px}.open::before{content:"";width:11px;height:11px;border-radius:9px;background:#118a45}.open.shut::before{background:var(--o)}
+.lead{font-size:clamp(20px,2.1vw,24px);max-width:22ch;margin:0 0 22px;text-wrap:balance}
+.cup{position:absolute;left:50%;top:60%;width:min(94vw,62vh);transform:translateX(-50%)}.live .cup{visibility:hidden}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}.first h1 span,.foot{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}.first h1 span+span{animation-delay:.1s}.foot{animation-delay:.2s}
+#menu{position:relative;z-index:2;background:#fff;border-radius:36px 36px 0 0;margin-top:-36px}
 #items li{animation:rise .4s calc(var(--i)*45ms) cubic-bezier(.2,.8,.2,1) backwards}
 .btn,.tabs button{transition:background .15s,transform .15s}.btn:active,.tabs button:active{transform:scale(.95)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 14px}
@@ -54,7 +65,8 @@ dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1
 .tel{display:block;font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.03em;margin:12px 0}
 footer{background:var(--ink);color:#f6dfe6;padding:28px 0;font-size:15px}
 .bar{display:none}
-@media(max-width:820px){nav{display:none}.hero .in{grid-template-columns:1fr;min-height:0}.txt{padding-block:40px 0}.cupbox{width:112vw;max-width:640px;margin:-26px 0 -12px -9vw}
+@media(max-width:820px){nav{display:none}.scene .in,.right .in{justify-content:flex-start;align-items:flex-start;text-align:left;padding-top:100px}.big{font-size:clamp(52px,17vw,110px)}.meta{margin:12px 0 16px}
+.first .in{padding-top:10px;align-items:stretch}.first h1{font-size:29vw}.first h1 span+span{font-size:.3em}.cup{top:68%}.foot{margin-top:18px;align-items:center;text-align:center}.last .in{align-items:center;text-align:center}
 #items,.two,#cakes .in{grid-template-columns:1fr}
 .bar{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:sticky;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:10px 16px}.bar .btn{padding:0 12px}.bar .call{background:var(--p);color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -66,9 +78,8 @@ footer{background:var(--ink);color:#f6dfe6;padding:28px 0;font-size:15px}
 <nav><a href="#menu" data-t="menu">Menu</a><a href="#cakes" data-t="nCakes">Cakes to order</a><a href="#find" data-t="find">Find us</a></nav>
 <div class="lang" role="group" aria-label="Language / Teanga"><button id="l-en" aria-label="English" aria-pressed="true">EN</button><button id="l-ga" aria-label="Gaeilge" aria-pressed="false">GA</button></div></div></header>
 <main id="top">
-<section class="hero"><div class="in"><div class="txt"><p class="open" id="open"></p><h1 data-t="h1">Coffee and something warm</h1>
-<p class="lead" data-t="lead">Breakfast, lunch and fresh baking in the middle of Sligo.</p><a class="btn" href="#menu" data-t="see">See the menu</a></div>
-<div class="cupbox"><canvas id="cup3d" aria-hidden="true"></canvas><svg class="cup" viewBox="0 0 700 700" role="img" aria-label="A flat white seen from above">
+<section class="story"><div class="track" aria-hidden="true"><div class="stage"><canvas id="cup3d"></canvas></div></div>
+<div class="scene first"><svg class="cup" viewBox="0 0 700 700" aria-hidden="true">
 <defs><radialGradient id="sa" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".8" stop-color="#f3e9ec"/><stop offset="1" stop-color="#dccbd1"/></radialGradient>
 <radialGradient id="cf" cx=".45" cy=".4" r=".62"><stop offset="0" stop-color="#c98146"/><stop offset=".7" stop-color="#a65c28"/><stop offset="1" stop-color="#6d3413"/></radialGradient>
 <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a35"/><stop offset="1" stop-color="#c23208"/></linearGradient>
@@ -79,7 +90,12 @@ footer{background:var(--ink);color:#f6dfe6;padding:28px 0;font-size:15px}
 <circle cx="340" cy="340" r="200" fill="url(#rim)"/><circle cx="340" cy="340" r="184" fill="#fff4ee"/><circle cx="340" cy="340" r="172" fill="url(#cf)"/>
 <g clip-path="url(#c)" fill="none" stroke="#fff1e0" stroke-linecap="round"><path stroke-width="17" d="M340 210q-22-34-46-14t46 62q70-42 46-62t-46 14M250 252q22 62 90 66 68-4 90-66M224 296q34 70 116 74 82-4 116-74M222 350q42 66 118 70 76-4 118-70M246 408q38 46 94 48 56-2 94-48"/><path stroke-width="8" d="M340 236v262"/></g>
 <path d="M200 262a162 162 0 0 1 72-68" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/>
-</svg></div></div></section>
+</svg><div class="in"><h1><span data-t="h1a">Coffee</span> <span data-t="h1b">and something warm</span></h1>
+<div class="foot"><p class="open" id="open"></p><p class="lead" data-t="lead">Breakfast, lunch and fresh baking in the middle of Sligo.</p><a class="btn" href="#menu" data-t="see">See the menu</a></div></div></div>
+<div class="scene"><div class="in" data-show="Flat white"></div></div>
+<div class="scene right"><div class="in" data-show="Croissant"></div></div>
+<div class="scene"><div class="in" data-show="Carrot cake"></div></div>
+<div class="scene last"><div class="in"><h2 class="big" data-t="warm">Come in, it's warm</h2><a class="btn" href="#menu" data-t="see">See the menu</a></div></div></section>
 <section class="band" id="menu"><div class="in"><h2 data-t="menu">Menu</h2><div class="tabs" id="cats"></div><div class="tabs diet" id="diet"></div><ul id="items"></ul><p class="tip" id="none" role="status"></p><p class="tip" data-t="tip">Have an allergy? Please tell us before you order.</p></div></section>
 <section class="band" id="cakes"><div class="in"><h2 data-t="hCakes">Cakes for a crowd</h2><div><p data-t="cakes">Birthdays, offices, communions. Ring us two days ahead and we'll have them boxed and ready.</p><a class="btn" href="tel:0715550142" data-t="ring">Ring 071 555 0142</a></div></div></section>
 <section class="band" id="find"><div class="in two"><div><h2 data-t="hours">Opening hours</h2><dl id="hlist"></dl></div><div><h2 data-t="find">Find us</h2><p data-t="addr">8 Sample Street, Sligo</p><a class="tel" href="tel:0715550142">071 555 0142</a><p class="tip" data-t="walk">No bookings, just come in. Dogs are welcome at the outside tables.</p></div></div></section>
@@ -88,27 +104,29 @@ footer{background:var(--ink);color:#f6dfe6;padding:28px 0;font-size:15px}
 <div class="bar"><a class="btn call" href="tel:0715550142" data-t="call">Call</a><a class="btn" href="#menu" data-t="menu">Menu</a></div>
 <script>
 {
-const T={en:{note:"Demo site for a made-up café. Menu, prices and details are samples.",menu:"Menu",nCakes:"Cakes to order",find:"Find us",h1:"Coffee and something warm",lead:"Breakfast, lunch and fresh baking in the middle of Sligo.",see:"See the menu",tip:"Have an allergy? Please tell us before you order.",hCakes:"Cakes for a crowd",cakes:"Birthdays, offices, communions. Ring us two days ahead and we'll have them boxed and ready.",ring:"Ring 071 555 0142",hours:"Opening hours",addr:"8 Sample Street, Sligo",walk:"No bookings, just come in. Dogs are welcome at the outside tables.",foot:"Demo site, not a real café",call:"Call",none:"Nothing here matches that. Try another part of the menu.",till:h=>`Open today until ${h}:00`,shut:"Closed now",
+const T={en:{note:"Demo site for a made-up café. Menu, prices and details are samples.",menu:"Menu",nCakes:"Cakes to order",find:"Find us",h1a:"Coffee",h1b:"and something warm",warm:"Come in, it's warm",lead:"Breakfast, lunch and fresh baking in the middle of Sligo.",see:"See the menu",tip:"Have an allergy? Please tell us before you order.",hCakes:"Cakes for a crowd",cakes:"Birthdays, offices, communions. Ring us two days ahead and we'll have them boxed and ready.",ring:"Ring 071 555 0142",hours:"Opening hours",addr:"8 Sample Street, Sligo",walk:"No bookings, just come in. Dogs are welcome at the outside tables.",foot:"Demo site, not a real café",call:"Call",none:"Nothing here matches that. Try another part of the menu.",till:h=>`Open today until ${h}:00`,shut:"Closed now",
 cats:["Coffee and tea","Breakfast","Lunch","Sweet things"],diet:["Everything","Vegetarian","Vegan","Gluten free"],days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]},
-ga:{note:"Suíomh samplach do chaifé cumtha. Samplaí iad an biachlár, na praghsanna agus na sonraí.",menu:"Biachlár",nCakes:"Cácaí le hordú",find:"Cá bhfuilimid",h1:"Caife agus rud éigin te",lead:"Bricfeasta, lón agus bácáil úr i lár Shligigh.",see:"Féach ar an mbiachlár",tip:"An bhfuil ailléirge ort? Inis dúinn sula n-ordaíonn tú, le do thoil.",hCakes:"Cácaí do ghrúpa",cakes:"Breithlaethanta, oifigí, an Chéad Chomaoineach. Cuir glaoch orainn dhá lá roimh ré agus beidh siad réidh duit.",ring:"Glaoigh ar 071 555 0142",hours:"Uaireanta oscailte",addr:"8 Sráid Shamplach, Sligeach",walk:"Ní gá áirithint a dhéanamh, tar isteach. Tá fáilte roimh mhadraí ag na boird lasmuigh.",foot:"Suíomh samplach, ní fíorchaifé é",call:"Glaoigh",none:"Níl aon rud anseo a oireann. Triail cuid eile den bhiachlár.",till:h=>`Oscailte inniu go dtí ${h}:00`,shut:"Dúnta anois",
+ga:{note:"Suíomh samplach do chaifé cumtha. Samplaí iad an biachlár, na praghsanna agus na sonraí.",menu:"Biachlár",nCakes:"Cácaí le hordú",find:"Cá bhfuilimid",h1a:"Caife",h1b:"agus rud éigin te",warm:"Tar isteach, tá sé te",lead:"Bricfeasta, lón agus bácáil úr i lár Shligigh.",see:"Féach ar an mbiachlár",tip:"An bhfuil ailléirge ort? Inis dúinn sula n-ordaíonn tú, le do thoil.",hCakes:"Cácaí do ghrúpa",cakes:"Breithlaethanta, oifigí, an Chéad Chomaoineach. Cuir glaoch orainn dhá lá roimh ré agus beidh siad réidh duit.",ring:"Glaoigh ar 071 555 0142",hours:"Uaireanta oscailte",addr:"8 Sráid Shamplach, Sligeach",walk:"Ní gá áirithint a dhéanamh, tar isteach. Tá fáilte roimh mhadraí ag na boird lasmuigh.",foot:"Suíomh samplach, ní fíorchaifé é",call:"Glaoigh",none:"Níl aon rud anseo a oireann. Triail cuid eile den bhiachlár.",till:h=>`Oscailte inniu go dtí ${h}:00`,shut:"Dúnta anois",
 cats:["Caife agus tae","Bricfeasta","Lón","Rudaí milse"],diet:["Gach rud","Veigeatórach","Veigeánach","Saor ó ghlútan"],days:["Domhnach","Luan","Máirt","Céadaoin","Déardaoin","Aoine","Satharn"]}};
 // category, English, Irish, price, tags: v = vegetarian, vg = vegan, gf = gluten free
 const M=[[0,"Flat white","Flat white",3.8,"v gf"],[0,"Cappuccino","Cappuccino",4,"v gf"],[0,"Filter coffee","Caife scagtha",3.5,"v vg gf"],[0,"Pot of tea","Pota tae",3,"v vg gf"],[0,"Hot chocolate","Seacláid the",4.2,"v gf"],[0,"Iced latte","Latte oighrithe",4.5,"v gf"],
 [1,"Porridge with berries","Leite le caora",6,"v"],[1,"Breakfast bap","Bap bricfeasta",7.5,""],[1,"Eggs on sourdough","Uibheacha ar arán taosghéir",9,"v"],[1,"Avocado toast","Tósta avacado",9.5,"v vg"],
 [2,"Vegetable soup and brown bread","Anraith glasraí agus arán donn",7.5,"v"],[2,"Ham and cheese toastie","Tóstaí liamháis agus cáise",8.5,""],[2,"Goat's cheese salad","Sailéad cáis ghabhair",10.5,"v gf"],[2,"Hummus and roast pepper wrap","Fillteán humais agus piobair rósta",9,"v vg"],
-[3,"Scone with jam","Scóna le subh",3.8,"v"],[3,"Flourless chocolate cake","Cáca seacláide gan phlúr",4.8,"v gf"],[3,"Carrot cake","Cáca cairéid",4.8,"v"],[3,"Oat flapjack","Barra coirce",3.5,"v vg"]];
+[3,"Croissant","Croissant",3.2,"v"],[3,"Scone with jam","Scóna le subh",3.8,"v"],[3,"Flourless chocolate cake","Cáca seacláide gan phlúr",4.8,"v gf"],[3,"Carrot cake","Cáca cairéid",4.8,"v"],[3,"Oat flapjack","Barra coirce",3.5,"v vg"]];
 const H=[[10,16],[8,17],[8,17],[8,17],[8,17],[8,17],[9,17]],K=["","v","vg","gf"],$=i=>document.getElementById(i),now=new Date();
 let s={lang:"en",cat:0,diet:0};
 const btns=(k,a)=>a.map((x,i)=>`<button type="button" id="${k}-${i}" data-k="${k}" data-v="${i}" aria-pressed="${s[k]===i}">${x}</button>`).join("");
 const draw=()=>{const t=T[s.lang],h=H[now.getDay()],on=now.getHours()>=h[0]&&now.getHours()<h[1];document.documentElement.lang=s.lang;
 document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
 for(const l of["en","ga"])$("l-"+l).setAttribute("aria-pressed",s.lang===l);
+document.querySelectorAll("[data-show]").forEach(e=>{const m=M.find(m=>m[1]===e.dataset.show);e.innerHTML=`<h2 class="big">${m[s.lang==="en"?1:2]}</h2><p class="meta"><b>€${m[3].toFixed(2)}</b></p><button type="button" class="btn" style="border:0" data-go="${m[0]}">${t.see}</button>`});
 $("open").textContent=on?t.till(h[1]):t.shut;$("open").classList.toggle("shut",!on);
 $("cats").innerHTML=btns("cat",t.cats);$("diet").innerHTML=btns("diet",t.diet);
 const L=M.filter(m=>m[0]===s.cat&&(!s.diet||m[4].split(" ").includes(K[s.diet])));
 $("items").innerHTML=L.map((m,n)=>{const g=m[4].split(" "),l=[g.includes("vg")?t.diet[2]:g.includes("v")?t.diet[1]:"",g.includes("gf")?t.diet[3]:""].filter(Boolean).join(", ");return`<li style="--i:${n}"><span>${m[s.lang==="en"?1:2]}<small>${l}</small></span><b>€${m[3].toFixed(2)}</b></li>`}).join("");
 $("none").textContent=L.length?"":t.none;
 $("hlist").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${d===now.getDay()?"now":""}"><dt>${t.days[d]}</dt><dd>${H[d][0]}:00 – ${H[d][1]}:00</dd></div>`).join("")};
+document.querySelector(".story").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;s.cat=+b.dataset.go;s.diet=0;draw();$("menu").scrollIntoView()});
 $("menu").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;s[b.dataset.k]=+b.dataset.v;const id=b.id;draw();$(id).focus({preventScroll:true})});
 for(const l of["en","ga"])$("l-"+l).addEventListener("click",()=>{s.lang=l;draw()});
 draw();
@@ -116,7 +134,7 @@ draw();
 </script>
 <script>
 // 3D loads after the page is ready, so it never slows down the text
-addEventListener("load",()=>{if(navigator.connection&&navigator.connection.saveData)return;const add=(s,next)=>{const e=document.createElement("script");e.src=s;e.onload=next||null;document.body.append(e)};add("three.min.js",()=>add("scene.js"))});
+addEventListener("load",()=>{if(navigator.connection&&navigator.connection.saveData)return;const add=(s,next)=>{const e=document.createElement("script");e.src=s;e.onload=next||null;document.body.append(e)};add("three.min.js",()=>add("scene.js?v=2"))});
 </script>
 </body>
 </html>
